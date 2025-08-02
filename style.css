@@ -1,0 +1,247 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fffaf0;
+  color: #3e2723;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #a0522d;
+  padding: 20px 40px;
+  flex-wrap: wrap;
+}
+
+/* Logo image */
+.logo img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  position: relative;
+  padding-bottom: 4px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #ffb347;
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+nav a:hover::after,
+nav a:focus::after {
+  width: 100%;
+}
+
+nav a:hover,
+nav a:focus {
+  color: #ffb347;
+}
+
+/* Banner */
+.banner {
+  position: relative;
+  background: url('images/bdf020b2-44c6-4044-b242-ce246064ca2c.png') no-repeat center center/cover;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.banner-text {
+  background-color: rgba(160, 82, 45, 0.75);
+  padding: 40px 60px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 700px;
+  color: white;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner-text h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 900;
+}
+
+.banner-text p {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Section */
+section {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fff8e7;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(160, 82, 45, 0.15);
+  color: #3e2723;
+}
+
+/* Headings */
+h2 {
+  color: #a0522d;
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+/* Paragraphs */
+section p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+/* Menu Items */
+.item {
+  background: #f1faee;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #3e2723;
+}
+
+.item h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.item p {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Contact iframe */
+section iframe {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  border: 0;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+/* Footer */
+footer {
+  background: #a0522d;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+    margin-bottom: 10px;
+  }
+
+  .banner {
+    height: 300px;
+  }
+
+  .banner-text h1 {
+    font-size: 2rem;
+  }
+
+  .banner-text p {
+    font-size: 1.2rem;
+  }
+}
+.btn {
+  display: inline-block;
+  background: #25d366; /* WhatsApp green */
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: background 0.3s ease;
+  margin-top: 20px;
+}
+
+.btn:hover {
+  background: #128c4a;
+}
+form#orderForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.order-item label {
+  flex: 1;
+}
+
+.order-item input {
+  width: 60px;
+  padding: 5px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+

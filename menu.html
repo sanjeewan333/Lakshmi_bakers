@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu - Lakshmi Bakers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Lakshmi Bakers Logo" />
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Place Your Order</h2>
+
+    <form id="orderForm">
+      <div class="order-item">
+        <label for="roll">🥐 Roll (Rs. 40): </label>
+        <input type="number" id="roll" name="roll" min="0" value="0" />
+      </div>
+
+      <div class="order-item">
+        <label for="patties">🥟 Patties (Rs. 40): </label>
+        <input type="number" id="patties" name="patties" min="0" value="0" />
+      </div>
+
+      <div class="order-item">
+        <label for="cutlet">🍗 Cutlet (Rs. 25): </label>
+        <input type="number" id="cutlet" name="cutlet" min="0" value="0" />
+      </div>
+
+      <div class="order-item">
+        <label for="tea">☕ Tea (Rs. 100): </label>
+        <input type="number" id="tea" name="tea" min="0" value="0" />
+      </div>
+
+      <button type="submit" class="btn">Order Now on WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Lakshmi Bakers — Freshly baked with ❤️</p>
+    <p>📞 +94 75 017 6685 | 📍 Colombo 13</p>
+  </footer>
+
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const items = [
+        { id: 'roll', name: 'Roll', price: 40 },
+        { id: 'patties', name: 'Patties', price: 40 },
+        { id: 'cutlet', name: 'Cutlet', price: 25 },
+        { id: 'tea', name: 'Tea', price: 100 },
+      ];
+
+      let message = 'Hi Lakshmi Bakers! I would like to order:\n';
+      let total = 0;
+      let anyOrder = false;
+
+      items.forEach(item => {
+        const qty = parseInt(document.getElementById(item.id).value) || 0;
+        if (qty > 0) {
+          message += `${qty} x ${item.name} (Rs. ${item.price * qty})\n`;
+          total += item.price * qty;
+          anyOrder = true;
+        }
+      });
+
+      if (!anyOrder) {
+        alert('Please select at least one item to order.');
+        return;
+      }
+
+      message += `Total: Rs. ${total}\nThank you!`;
+
+      const phone = '94750176685'; // your WhatsApp number here
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
